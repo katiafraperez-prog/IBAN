@@ -12,10 +12,12 @@ public class ValidadorCD {
 
 /**============Método que valida los dígitos de control con mod97===============**/    
     public boolean validarDigitosControl(String iban){
-        
-//Variable para guardar valores que castear a int
-       String numeroConvertido = ""; 
-       
+/**quitar espacios*/
+    iban = iban.replaceAll("\\s", "");
+
+/**Variable para guardar valores que castear a int*/
+    String numeroConvertido = ""; 
+      
 /**Este método nos permite coger una parte del string, en este caso, los 4 
         primeros caracteres que luego añadimos al final Empezamos en 4 y luego añadimos
             lo que habia de 0 a 3 parando en el 4*/
