@@ -12,6 +12,10 @@ public class ValidadorIBAN {
 
 
     public static void main(String[] args) {
+
+//La ventana donde se verá todo        
+        VentanaIBAN ventana = new VentanaIBAN();
+        ventana.setVisible(true);
  
 //REcoge el mensaje introducido por consola y lo guarda en una variable string        
         Scanner entrada = new Scanner(System.in);
