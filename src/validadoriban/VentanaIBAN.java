@@ -12,8 +12,9 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import java.awt.BorderLayout;
-
-
+import java.awt.Color;
+import javax.swing.BorderFactory;
+import java.awt.GridLayout;
 
 public class VentanaIBAN extends JFrame {
 
@@ -27,21 +28,29 @@ public class VentanaIBAN extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);// x para cerrar
         setLocationRelativeTo(null); //colocar en el centro
         
-//nuevo panel y su colocación        
+//nuevo panel, colocación, color y márgenes  
         panel = new JPanel();
-        panel.setLayout(new BorderLayout());
+        panel.setLayout(new GridLayout(3, 1, 10, 10));
+        panel.setBackground(new Color(20, 43, 69));
+        panel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
         
-//mensaje de solicitud de IBAN y su colocación
+//mensaje de solicitud de IBAN,su colocación y color
          JLabel etiqueta = new JLabel("Introduce tu IBAN:");
-        panel.add(etiqueta, BorderLayout.NORTH);
+        panel.add(etiqueta);
+        etiqueta.setForeground(Color.WHITE);
         
-//campo donde introducir el IBAN        
+//campo donde introducir el IBAN con fondo blanco y texto azul marino       
         JTextField campoIBAN = new JTextField(24);
-        panel.add(campoIBAN, BorderLayout.CENTER);
+        panel.add(campoIBAN);
+        campoIBAN.setBackground(Color.WHITE);
+        campoIBAN.setForeground(new Color(20, 43, 69));
         
-//Nuevo botón para comprobar el código        
+//Nuevo botón para comprobar el código y su aspecto       
         JButton botonValidar = new JButton ("comprobar");
-        panel.add(botonValidar,BorderLayout.SOUTH);
+        panel.add(botonValidar);
+        botonValidar.setBackground(new Color(37, 133, 207));
+        botonValidar.setForeground(Color.WHITE);
+        botonValidar.setFocusPainted(false);
 
 //activar el escuchador que permite que se haga las acciones al pulsar el botón        
         botonValidar.addActionListener(e -> {
